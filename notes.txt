@@ -1,0 +1,49 @@
+Decorators
+
+@Body #json like below in POST and PUT request
+{
+  "message":"new message"
+}
+
+@Param
+in url: hhtp://localhost:3000/user/Peter
+@Get('user/:username')
+greet(@Param('username') username: string){
+    return this.userService.greet(username);
+}
+OR
+@Get('details/:id/:role')
+details(@Param() params: any){
+    return this.playgroundService.details(params);
+}
+
+@Query
+in url: hhtp://localhost:3000/user/serach?name=Peter&sort=desc
+@Get('filter')
+filter(@Query('term') term: string, @Query('sortBy') sortBy: string){
+    return this.playgroundService.filter(term, sortBy);
+}
+OR
+@Get('profile')
+profile(@Query() query: any){
+    return this.playgroundService.profile(query);
+}
+
+New project:
+nest new {__} #project name
+cd {__} #project name
+npm run start: dev
+
+
+Exceptions:
+BadRequestException -- 
+NotFoundException -- when a resource doesnt exist
+UnauthorizedAccessException -- when auth fails (Unauthenticated)
+ForbiddenException -- when a user is not allowed to do something (Unauthorized)
+ConflictException -- when theres duplicate entry
+InternalServerErrorException -- when something goes wrong at our end
+
+Next chapter in module:
+Validation Pipes and DTOs 
+
+class-validator and class-transformer
